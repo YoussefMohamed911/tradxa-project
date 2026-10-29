@@ -70,6 +70,7 @@
   .txn-home { padding: 36px 0; }
   .txn-heading { gap: 12px; }
   .txn-all { font-size: 12px; gap: 12px; }
+
   .txn-home-grid { grid-template-columns: 1fr; gap: 16px; }
   .txn-tile { min-height: 335px; padding: 22px; }
   .txn-directory-grid { grid-template-columns: 1fr; gap: 16px; }

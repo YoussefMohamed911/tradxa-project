@@ -33,7 +33,7 @@ function Books() {
             TRADXA EDUCATION
           </span>
 
-          <h1>Education</h1>
+          <h1>Educations</h1>
 
           <p>
             Learn trading through practical books, guides and

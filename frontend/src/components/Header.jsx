@@ -62,30 +62,30 @@ function Header() {
         </Link>
 
         <nav className="nav">
-          <NavLink to="/" end className={navClass}>
-            {t("nav.home")}
-          </NavLink>
+  <NavLink to="/" end className={navClass}>
+    {t("nav.home")}
+  </NavLink>
 
-          <NavLink to="/news" className={navClass}>
-            {t("nav.news")}
-          </NavLink>
+  <NavLink to="/news" className={navClass}>
+    {t("nav.news")}
+  </NavLink>
 
-          <NavLink to="/calendar" className={navClass}>
-            {t("nav.calendar")}
-          </NavLink>
+  <NavLink to="/calendar" className={navClass}>
+    {t("nav.calendar")}
+  </NavLink>
 
-          <NavLink to="/markets" className={navClass}>
-            {t("nav.markets")}
-          </NavLink>
+  <NavLink to="/markets" className={navClass}>
+    {t("nav.markets")}
+  </NavLink>
 
-          <NavLink to="/signals" className={navClass}>
-            {t("nav.signals")}
-          </NavLink>
+  <NavLink to="/books" className={navClass}>
+    {t("nav.books") === "Books" ? "Educations" : t("nav.books")}
+  </NavLink>
 
-          <NavLink to="/books" className={navClass}>
-            {t("nav.books")}
-          </NavLink>
-        </nav>
+  <NavLink to="/signals" className={navClass}>
+    {t("nav.signals")}
+  </NavLink>
+</nav>
 
         <div className="header-actions">
           <LanguageToggle />

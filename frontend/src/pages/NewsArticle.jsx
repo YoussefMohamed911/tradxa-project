@@ -26,6 +26,7 @@ export function articleBlocks(html) {
   Array.from(doc.body.childNodes).forEach(walk);
   return blocks;
 }
+
 export default function NewsArticle() {
   const { slug } = useParams();
   const [params] = useSearchParams();

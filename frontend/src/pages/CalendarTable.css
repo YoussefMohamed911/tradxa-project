@@ -1,0 +1,247 @@
+/* Shared calendar appearance */
+
+.home-page .calendar-section,
+.calendar-page {
+  --cal-text: #edf3f8;
+  --cal-secondary: #bdcbd8;
+  --cal-accent: #67d5c5;
+  --cal-high: #ff929b;
+  --cal-medium: #ffc084;
+  --cal-low: #edcf79;
+}
+
+html[data-theme="light"] .home-page .calendar-section,
+html[data-theme="light"] .calendar-page {
+  --cal-text: #172b3a;
+  --cal-secondary: #475569;
+  --cal-accent: #08786b;
+  --cal-high: #b42335;
+  --cal-medium: #9a4c08;
+  --cal-low: #78600b;
+}
+
+/* Matching columns in both tables */
+
+.home-page .calendar-section .calendar-table,
+.calendar-page .calendar-table {
+  width: 100%;
+  min-width: 980px;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+
+:is(.home-page .calendar-section, .calendar-page)
+.calendar-table :is(th, td):nth-child(1) {
+  width: 11%;
+}
+
+:is(.home-page .calendar-section, .calendar-page)
+.calendar-table :is(th, td):nth-child(2) {
+  width: 12%;
+}
+
+:is(.home-page .calendar-section, .calendar-page)
+.calendar-table :is(th, td):nth-child(3) {
+  width: 32%;
+}
+
+:is(.home-page .calendar-section, .calendar-page)
+.calendar-table :is(th, td):nth-child(4) {
+  width: 12%;
+}
+
+:is(.home-page .calendar-section, .calendar-page)
+.calendar-table :is(th, td):nth-child(n + 5) {
+  width: 11%;
+}
+
+/* Readable headings and values */
+
+:is(.home-page .calendar-section, .calendar-page)
+.calendar-table th {
+  height: 48px;
+  padding: 12px 16px;
+  color: var(--cal-secondary);
+  background: var(--surface-2);
+  font-size: 12px;
+  font-weight: 750;
+  letter-spacing: 0.6px;
+  text-align: start;
+}
+
+:is(.home-page .calendar-section, .calendar-page)
+.calendar-table td {
+  height: 66px;
+  padding: 16px;
+  color: var(--cal-secondary);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.5;
+  text-align: start;
+  vertical-align: middle;
+  font-variant-numeric: tabular-nums;
+}
+
+:is(.home-page .calendar-section, .calendar-page)
+.calendar-table td.calendar-time {
+  color: var(--cal-secondary) !important;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+:is(.home-page .calendar-section, .calendar-page)
+.calendar-table :is(.calendar-event, .calendar-event-name) {
+  color: var(--cal-text) !important;
+  font-size: 16px;
+  font-weight: 600;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  overflow: visible;
+  text-overflow: clip;
+}
+
+:is(.home-page .calendar-section, .calendar-page)
+.calendar-table :is(.calendar-actual, .calendar-number.actual) {
+  color: var(--cal-accent) !important;
+  font-size: 15px;
+  font-weight: 750;
+}
+
+/* Currency and flags */
+
+:is(.home-page .calendar-section, .calendar-page)
+:is(.currency-cell, .calendar-currency) {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+:is(.home-page .calendar-section, .calendar-page)
+:is(.currency-cell, .calendar-currency) strong {
+  color: var(--cal-text);
+  font-size: 14px;
+  font-weight: 750;
+}
+
+:is(.home-page .calendar-section, .calendar-page)
+.currency-flag {
+  display: block;
+  width: 24px !important;
+  height: 16px !important;
+  flex: 0 0 24px;
+  object-fit: cover;
+  border-radius: 3px;
+  border: 1px solid var(--border);
+}
+
+/* Matching impact badges */
+
+.home-page .calendar-section .impact,
+.calendar-page .calendar-impact {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 76px;
+  min-height: 30px;
+  padding: 6px 10px;
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 750;
+  line-height: 1.2;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.home-page .calendar-section .impact-dots {
+  display: none;
+}
+
+.home-page .calendar-section .impact .impact-text {
+  color: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  text-transform: inherit;
+}
+
+.home-page .calendar-section .impact-high,
+.calendar-page .calendar-impact.high {
+  color: var(--cal-high);
+  background: rgb(239 68 68 / 8%);
+}
+
+.home-page .calendar-section .impact-medium,
+.calendar-page .calendar-impact.medium {
+  color: var(--cal-medium);
+  background: rgb(249 115 22 / 8%);
+}
+
+.home-page .calendar-section .impact-low,
+.calendar-page .calendar-impact.low {
+  color: var(--cal-low);
+  background: rgb(234 179 8 / 8%);
+}
+
+html[dir="rtl"]
+:is(.home-page .calendar-section, .calendar-page)
+.calendar-table th {
+  letter-spacing: 0;
+}
+
+
+.home-page .calendar-section .calendar-table {
+  display: table;
+  width: 100%;
+  min-width: 980px;
+  table-layout: fixed;
+}
+
+.home-page .calendar-section .calendar-table thead {
+  display: table-header-group;
+}
+
+.home-page .calendar-section .calendar-table tbody {
+  display: table-row-group;
+}
+
+.home-page .calendar-section .calendar-table tr {
+  display: table-row;
+}
+
+.home-page .calendar-section .calendar-table :is(th, td) {
+  display: table-cell;
+}
+
+.home-page .calendar-section .calendar-table .calendar-event {
+  width: 32%;
+  white-space: normal;
+  word-break: normal;
+  overflow-wrap: normal;
+}
+
+.home-page .calendar-section .calendar-table-wrap {
+  overflow-x: auto;
+}
+
+
+/* Match the Home calendar numbers */
+.calendar-page .calendar-table td.calendar-number {
+  font-family: inherit;
+  font-size: 15px !important;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--cal-secondary);
+}
+
+.calendar-page .calendar-table td.calendar-number.actual {
+  color: var(--cal-accent);
+  font-weight: 750;
+}
+
+.calendar-page .calendar-table td.calendar-time {
+  font-family: inherit;
+  font-size: 14px !important;
+  color: var(--cal-secondary) !important;
+  font-variant-numeric: tabular-nums;
+}

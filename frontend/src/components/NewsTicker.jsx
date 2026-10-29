@@ -41,10 +41,15 @@ function NewsTicker() {
   return (
     <section className="latest-ticker">
       <div className="latest-ticker-label">
-        <span className="latest-ticker-icon">⚡</span>
+  <span className="tradxa-live-badge">
+    <span className="tradxa-news-pulse" aria-hidden="true" />
+    LIVE
+  </span>
 
-        <span>{t("ticker.latestNews")}</span>
-      </div>
+  <span className="tradxa-news-label-text">
+    {t("ticker.latestNews")}
+  </span>
+</div>
 
       <div className="latest-ticker-window">
         <div className="latest-ticker-track">

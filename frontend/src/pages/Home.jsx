@@ -8,6 +8,7 @@ import NewsTicker from "../components/NewsTicker";
 import { supabase } from "../Lib/supabase";
 
 import "./Home.css";
+import "./CalendarTable.css";
 
 /* MARKET ANALYSIS */
 
@@ -26,21 +27,13 @@ const marketAnalysis = [
   { id: 12, symbol: "USD/JPY" },
 ];
 
-const impactDots = {
-  high: 3,
-  medium: 2,
-  low: 1,
-};
-
 const allImpacts = ["high", "medium", "low"];
 
-const displayCalendarValue = (value) => {
-  if (value === null || value === undefined || value === "") {
-    return "—";
-  }
-
-  return value;
-};
+function displayCalendarValue(value) {
+  return value === null || value === undefined || value === ""
+    ? "—"
+    : value;
+}
 
 /* ANALYSIS PARSER */
 
@@ -139,7 +132,6 @@ function publishedAge(value, now, isArabic) {
   }
 
   const minutes = Math.floor((now - stamp) / 60000);
-
   const unit =
     minutes >= 1440 ? "day" : minutes >= 60 ? "hour" : "minute";
 
@@ -250,9 +242,7 @@ function AnalysisCard({ item, analysis, status, isArabic, now }) {
                 <span className="analysis-field-label">
                   {label(`Target ${index + 1}`, `الهدف ${index + 1}`)}
                 </span>
-                <strong dir="ltr">
-                  {data.targets[index] ?? "—"}
-                </strong>
+                <strong dir="ltr">{data.targets[index] ?? "—"}</strong>
               </div>
             ))}
           </div>
@@ -314,258 +304,6 @@ function AnalysisCard({ item, analysis, status, isArabic, now }) {
         </p>
       )}
     </article>
-  );
-}
-
-/* NEWS FEED */
-
-function parseNewsFeed(xml) {
-  const feedDocument = new DOMParser().parseFromString(
-    xml,
-    "application/xml"
-  );
-
-  if (
-    feedDocument.querySelector("parsererror") ||
-    !feedDocument.querySelector("rss channel")
-  ) {
-    throw new Error("Invalid news feed");
-  }
-
-  const seen = new Set();
-
-  return Array.from(feedDocument.querySelectorAll("item"))
-    .flatMap((item) => {
-      const title = item.querySelector("title")?.textContent?.trim();
-      const link = item.querySelector("link")?.textContent?.trim();
-      const stamp = Date.parse(
-        item.querySelector("pubDate")?.textContent ?? ""
-      );
-
-      let url;
-
-      try {
-        url = new URL(link);
-      } catch {
-        return [];
-      }
-
-      if (
-        !title ||
-        !Number.isFinite(stamp) ||
-        url.protocol !== "https:" ||
-        !["boursa.info", "www.boursa.info"].includes(url.hostname) ||
-        seen.has(url.href)
-      ) {
-        return [];
-      }
-
-      seen.add(url.href);
-
-      return [
-        {
-          title,
-          link: url.href,
-          publishedAt: new Date(stamp).toISOString(),
-        },
-      ];
-    })
-    .sort(
-      (a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt)
-    )
-    .slice(0, 6);
-}
-
-/* LATEST MARKET NEWS */
-
-function LatestMarketNews({ isArabic, now }) {
-  const [items, setItems] = useState([]);
-  const [status, setStatus] = useState("loading");
-  const [stale, setStale] = useState(false);
-
-  const label = (en, ar) => (isArabic ? ar : en);
-
-  useEffect(() => {
-    let stopped = false;
-    let busy = false;
-    let controller;
-
-    async function load() {
-      if (stopped || busy) return;
-
-      busy = true;
-      controller = new AbortController();
-
-      const timeout = setTimeout(() => controller.abort(), 20000);
-
-      try {
-        const base = import.meta.env.VITE_SUPABASE_URL;
-
-        if (!base) {
-          throw new Error("Missing Supabase URL");
-        }
-
-        const response = await fetch(
-          `${base}/functions/v1/boursa-news`,
-          { signal: controller.signal }
-        );
-
-        if (!response.ok) {
-          throw new Error(`News service: ${response.status}`);
-        }
-
-        const payload = await response.json();
-
-        if (typeof payload.rss !== "string") {
-          throw new Error("Missing feed");
-        }
-
-        const rows = parseNewsFeed(payload.rss);
-
-        if (!rows.length) {
-          throw new Error("No valid news received");
-        }
-
-        if (!stopped) {
-          setItems(rows);
-          setStale(Boolean(payload.stale));
-          setStatus("ready");
-        }
-      } catch (error) {
-        if (!stopped) {
-          console.error("Home news error:", error.message);
-          setStatus("error");
-        }
-      } finally {
-        clearTimeout(timeout);
-        busy = false;
-      }
-    }
-
-    load();
-
-    const timer = setInterval(() => {
-      if (!document.hidden) load();
-    }, 300000);
-
-    const visible = () => {
-      if (!document.hidden) load();
-    };
-
-    document.addEventListener("visibilitychange", visible);
-
-    return () => {
-      stopped = true;
-      clearInterval(timer);
-      controller?.abort();
-      document.removeEventListener("visibilitychange", visible);
-    };
-  }, []);
-
-  return (
-    <section
-      className="latest-news-section"
-      dir={isArabic ? "rtl" : "ltr"}
-    >
-      <div className="container">
-        <div className="section-heading">
-          <div>
-            <h2>{label("Latest Market News", "آخر أخبار الأسواق")}</h2>
-            <p className="boursa-source-note">
-              {label(
-                "Source: Boursa.info · Arabic headlines",
-                "المصدر: Boursa.info"
-              )}
-            </p>
-          </div>
-
-          <a
-            href="https://boursa.info/category/أخبار-وآراء/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="section-view-link"
-          >
-            {label("All source news", "كل أخبار المصدر")}
-            <span aria-hidden="true">↗</span>
-          </a>
-        </div>
-
-        {items.length === 0 ? (
-          <p className="boursa-news-status" role="status">
-            {status === "loading"
-              ? label("Loading market news…", "جاري تحميل الأخبار…")
-              : label(
-                  "News is temporarily unavailable. Retrying automatically.",
-                  "الأخبار غير متاحة مؤقتًا. سنعيد المحاولة تلقائيًا."
-                )}
-          </p>
-        ) : (
-          <div className="latest-news-grid home-news-six-grid">
-            {items.map((item) => (
-              <article
-                key={item.link}
-                className="market-news-card home-news-card boursa-news-card"
-              >
-                <div className="news-card-top">
-                  <span className="headline-category">
-                    {label("Markets", "الأسواق")}
-                  </span>
-
-                  <time
-                    className="news-card-time"
-                    dateTime={item.publishedAt}
-                    title={new Date(item.publishedAt).toLocaleString(
-                      isArabic ? "ar-EG" : "en-GB"
-                    )}
-                  >
-                    {publishedAge(item.publishedAt, now, isArabic) ??
-                      new Date(item.publishedAt).toLocaleDateString(
-                        isArabic ? "ar-EG" : "en-GB"
-                      )}
-                  </time>
-                </div>
-
-                <h3 lang="ar" dir="rtl">
-                  <a
-                    href={item.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    {item.title}
-                  </a>
-                </h3>
-
-                <div className="news-card-footer">
-                  <span>Boursa.info</span>
-
-                  <a
-                    className="news-action-btn"
-                    href={item.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`${label(
-                      "Read article",
-                      "اقرأ الخبر"
-                    )}: ${item.title}`}
-                  >
-                    ↗
-                  </a>
-                </div>
-              </article>
-            ))}
-          </div>
-        )}
-
-        {items.length > 0 && (status === "error" || stale) && (
-          <p className="boursa-news-status" role="status">
-            {label(
-              "Refresh unavailable; showing previously loaded news.",
-              "تعذّر التحديث؛ نعرض آخر أخبار تم تحميلها."
-            )}
-          </p>
-        )}
-      </div>
-    </section>
   );
 }
 
@@ -640,15 +378,11 @@ function Home() {
     loadAnalysis();
 
     const timer = setInterval(() => {
-      if (!document.hidden) {
-        loadAnalysis();
-      }
+      if (!document.hidden) loadAnalysis();
     }, 60000);
 
     const onVisible = () => {
-      if (!document.hidden) {
-        loadAnalysis();
-      }
+      if (!document.hidden) loadAnalysis();
     };
 
     document.addEventListener("visibilitychange", onVisible);
@@ -673,25 +407,9 @@ function Home() {
 
   useEffect(() => {
     let cancelled = false;
-
     let realtimeConnected = false;
     let refreshTimer;
     let refreshNeeded = false;
-    const scheduleRefresh = () => {
-      if (cancelled) return;
-      refreshNeeded = true;
-      if (document.hidden || refreshTimer) return;
-      refreshTimer = setTimeout(() => {
-        refreshTimer = undefined;
-        if (cancelled || document.hidden) return;
-        refreshNeeded = false;
-        loadTodayCalendar(false);
-      }, 500);
-    };
-    const onCalendarVisible = () => {
-      if (!document.hidden) scheduleRefresh();
-    };
-    document.addEventListener("visibilitychange", onCalendarVisible);
 
     const loadTodayCalendar = async (showLoading) => {
       const requestId = ++calendarRequestIdRef.current;
@@ -704,49 +422,74 @@ function Home() {
       const start = new Date();
       start.setHours(0, 0, 0, 0);
 
-      const end = new Date();
+      const end = new Date(start);
       end.setHours(23, 59, 59, 999);
 
-      const { data, error } = await supabase
-        .from("economic_events")
-        .select(`
-          id,
-          event_time,
-          country,
-          currency,
-          event_name,
-          impact,
-          actual,
-          forecast,
-          previous
-        `)
-        .gte("event_time", start.toISOString())
-        .lte("event_time", end.toISOString())
-        .order("event_time", {
-          ascending: true,
-        });
+      try {
+        const { data, error } = await supabase
+          .from("economic_events")
+          .select(`
+            id,
+            event_time,
+            country,
+            currency,
+            event_name,
+            impact,
+            actual,
+            forecast,
+            previous
+          `)
+          .gte("event_time", start.toISOString())
+          .lte("event_time", end.toISOString())
+          .order("event_time", { ascending: true });
 
-      if (cancelled || requestId !== calendarRequestIdRef.current) {
-        return;
-      }
+        if (cancelled || requestId !== calendarRequestIdRef.current) {
+          return;
+        }
 
-      if (error) {
+        if (error) throw error;
+
+        setCalendarError(false);
+        setCalendarEvents(data || []);
+      } catch (error) {
+        if (cancelled || requestId !== calendarRequestIdRef.current) {
+          return;
+        }
+
         console.error("Home calendar error:", error);
 
         if (showLoading || calendarEventsRef.current.length === 0) {
-          setCalendarEvents([]);
           setCalendarError(true);
         }
-
-        setCalendarLoading(false);
-        return;
+      } finally {
+        if (!cancelled && requestId === calendarRequestIdRef.current) {
+          setCalendarLoading(false);
+        }
       }
-
-      setCalendarError(false);
-      setCalendarEvents(data || []);
-      setCalendarLoading(false);
     };
 
+    const scheduleRefresh = () => {
+      if (cancelled) return;
+
+      refreshNeeded = true;
+
+      if (document.hidden || refreshTimer) return;
+
+      refreshTimer = setTimeout(() => {
+        refreshTimer = undefined;
+
+        if (cancelled || document.hidden) return;
+
+        refreshNeeded = false;
+        loadTodayCalendar(false);
+      }, 500);
+    };
+
+    const onCalendarVisible = () => {
+      if (!document.hidden) scheduleRefresh();
+    };
+
+    document.addEventListener("visibilitychange", onCalendarVisible);
     loadTodayCalendar(true);
 
     const channel = supabase
@@ -761,23 +504,24 @@ function Home() {
         scheduleRefresh
       )
       .subscribe((status, err) => {
-        realtimeConnected = status === "SUBSCRIBED";
-        if (realtimeConnected) scheduleRefresh();
         if (cancelled) return;
 
+        realtimeConnected = status === "SUBSCRIBED";
+
+        if (realtimeConnected) scheduleRefresh();
+
         if (
-          status === "CHANNEL_ERROR" ||
-          status === "TIMED_OUT" ||
-          status === "CLOSED"
+          err &&
+          ["CHANNEL_ERROR", "TIMED_OUT", "CLOSED"].includes(status)
         ) {
-          if (err) {
-            console.warn("Home calendar realtime status:", status, err);
-          }
+          console.warn("Home calendar realtime status:", status, err);
         }
       });
 
     const fallback = setInterval(() => {
-      if (!document.hidden && (!realtimeConnected || refreshNeeded)) scheduleRefresh();
+      if (!document.hidden && (!realtimeConnected || refreshNeeded)) {
+        scheduleRefresh();
+      }
     }, 60000);
 
     return () => {
@@ -785,7 +529,10 @@ function Home() {
       calendarRequestIdRef.current += 1;
       clearInterval(fallback);
       clearTimeout(refreshTimer);
-      document.removeEventListener("visibilitychange", onCalendarVisible);
+      document.removeEventListener(
+        "visibilitychange",
+        onCalendarVisible
+      );
       supabase.removeChannel(channel);
     };
   }, []);
@@ -793,17 +540,11 @@ function Home() {
   /* CALENDAR FILTER */
 
   const toggleImpactFilter = (impact) => {
-    setImpactFilters((current) => {
-      if (current.includes(impact)) {
-        return current.filter((item) => item !== impact);
-      }
-
-      return [...current, impact];
-    });
-  };
-
-  const resetImpactFilters = () => {
-    setImpactFilters(allImpacts);
+    setImpactFilters((current) =>
+      current.includes(impact)
+        ? current.filter((item) => item !== impact)
+        : [...current, impact]
+    );
   };
 
   const filteredCalendarEvents = calendarEvents.filter((event) =>
@@ -828,8 +569,8 @@ function Home() {
     <main className="home-page">
       <MarketBar />
       <NewsTicker />
+      <HomeMarketNews />
 
-<HomeMarketNews />
       {/* MARKET ANALYSIS */}
 
       <section className="home-analysis-section">
@@ -862,7 +603,10 @@ function Home() {
 
       {/* ECONOMIC CALENDAR */}
 
-      <section className="calendar-section">
+      <section
+        className="calendar-section"
+        dir={isArabic ? "rtl" : "ltr"}
+      >
         <div className="container">
           <div className="section-heading calendar-heading">
             <div>
@@ -874,7 +618,9 @@ function Home() {
 
             <Link to="/calendar" className="calendar-view-btn">
               <span>{t("home.viewCalendar")}</span>
-              <span className="calendar-view-arrow">→</span>
+              <span className="calendar-view-arrow" aria-hidden="true">
+                {isArabic ? "←" : "→"}
+              </span>
             </Link>
           </div>
 
@@ -884,6 +630,8 @@ function Home() {
               className={`calendar-filter-trigger ${
                 isFilterOpen ? "open" : ""
               }`}
+              aria-expanded={isFilterOpen}
+              aria-controls="home-calendar-filters"
               onClick={() => setIsFilterOpen((current) => !current)}
             >
               <svg
@@ -914,13 +662,17 @@ function Home() {
                 className={`filter-chevron ${
                   isFilterOpen ? "open" : ""
                 }`}
+                aria-hidden="true"
               >
                 ▾
               </span>
             </button>
 
             {isFilterOpen && (
-              <div className="calendar-filter-menu">
+              <div
+                className="calendar-filter-menu"
+                id="home-calendar-filters"
+              >
                 <div className="filter-menu-header">
                   <div>
                     <strong>{t("calendar.filterByImpact")}</strong>
@@ -930,7 +682,7 @@ function Home() {
                   <button
                     type="button"
                     className="filter-reset-btn"
-                    onClick={resetImpactFilters}
+                    onClick={() => setImpactFilters(allImpacts)}
                   >
                     {t("calendar.reset")}
                   </button>
@@ -953,12 +705,13 @@ function Home() {
                           onChange={() => toggleImpactFilter(impact)}
                         />
 
-                        <span className="custom-checkbox">
+                        <span className="custom-checkbox" aria-hidden="true">
                           {checked ? "✓" : ""}
                         </span>
 
                         <span
                           className={`filter-impact-dot ${impact}`}
+                          aria-hidden="true"
                         />
 
                         <span className="filter-option-text">
@@ -976,13 +729,13 @@ function Home() {
             <table className="calendar-table">
               <thead>
                 <tr>
-                  <th>{t("calendar.time")}</th>
-                  <th>{t("calendar.currency")}</th>
-                  <th>{t("calendar.impact")}</th>
-                  <th>{t("calendar.event")}</th>
-                  <th>{t("calendar.actual")}</th>
-                  <th>{t("calendar.forecast")}</th>
-                  <th>{t("calendar.previous")}</th>
+                  <th scope="col">{t("calendar.time")}</th>
+                  <th scope="col">{t("calendar.currency")}</th>
+                  <th scope="col">{t("calendar.event")}</th>
+                  <th scope="col">{t("calendar.impact")}</th>
+                  <th scope="col">{t("calendar.actual")}</th>
+                  <th scope="col">{t("calendar.forecast")}</th>
+                  <th scope="col">{t("calendar.previous")}</th>
                 </tr>
               </thead>
 
@@ -992,7 +745,7 @@ function Home() {
                     <tr key={event.id}>
                       <td className="calendar-time">
                         {new Date(event.event_time).toLocaleTimeString(
-                          [],
+                          isArabic ? "ar-EG" : "en-GB",
                           {
                             hour: "2-digit",
                             minute: "2-digit",
@@ -1002,40 +755,31 @@ function Home() {
 
                       <td>
                         <div className="currency-cell">
-                          <img
-                            src={
-                              event.country
-                                ? `https://flagcdn.com/w40/${event.country.toLowerCase()}.png`
-                                : ""
-                            }
-                            alt={`${event.currency} flag`}
-                            className="currency-flag"
-                          />
+                          {/^[a-z]{2}$/i.test(event.country || "") && (
+                            <img
+                              src={`https://flagcdn.com/w40/${event.country.toLowerCase()}.png`}
+                              alt={event.country}
+                              className="currency-flag"
+                              width="24"
+                              height="16"
+                              loading="lazy"
+                            />
+                          )}
+
                           <strong>{event.currency}</strong>
-                        </div>
-                      </td>
-
-                      <td>
-                        <div className={`impact impact-${event.impact}`}>
-                          <div className="impact-dots">
-                            {Array.from({
-                              length: impactDots[event.impact] || 1,
-                            }).map((_, dotIndex) => (
-                              <span
-                                className="impact-dot"
-                                key={dotIndex}
-                              />
-                            ))}
-                          </div>
-
-                          <span className="impact-text">
-                            {t(`calendar.${event.impact}`)}
-                          </span>
                         </div>
                       </td>
 
                       <td className="calendar-event">
                         {event.event_name}
+                      </td>
+
+                      <td>
+                        <span className={`impact impact-${event.impact}`}>
+                          <span className="impact-text">
+                            {t(`calendar.${event.impact}`)}
+                          </span>
+                        </span>
                       </td>
 
                       <td className="calendar-actual">
@@ -1053,7 +797,7 @@ function Home() {
                   ))
                 ) : (
                   <tr>
-                    <td colSpan="7" className="calendar-empty">
+                    <td colSpan={7} className="calendar-empty">
                       {calendarLoading && calendarEvents.length === 0
                         ? t("calendar.loading")
                         : calendarError && calendarEvents.length === 0
@@ -1072,6 +816,5 @@ function Home() {
     </main>
   );
 }
-
 
 export default Home;

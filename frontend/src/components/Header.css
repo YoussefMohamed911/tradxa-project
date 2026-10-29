@@ -450,3 +450,95 @@ html[dir="rtl"] .header .nav {
 .user-name:hover {
   color: var(--accent);
 }
+
+
+
+/* Larger TRADXA logo */
+
+.header {
+  height: auto;
+  min-height: 96px;
+}
+
+.header .header-inner {
+  min-height: 96px;
+  flex-wrap: wrap;
+  gap: 14px 22px;
+  padding-block: 10px;
+}
+
+.header .brand {
+  width: 220px;
+  max-width: 100%;
+}
+
+.header .brand-logo {
+  width: 220px !important;
+  max-width: 100% !important;
+  height: 64px !important;
+  max-height: 64px !important;
+}
+
+.header .header-actions {
+  flex-wrap: wrap;
+  max-width: 100%;
+}
+
+.header .user-area {
+  flex-wrap: wrap;
+}
+
+.header .user-name {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 1100px) {
+  .header .brand {
+    width: 190px !important;
+    max-width: 100% !important;
+  }
+
+  .header .brand-logo {
+    width: 190px !important;
+    height: 58px !important;
+    max-height: 58px !important;
+  }
+
+  .header .nav {
+    width: 100%;
+    order: 3;
+    justify-content: flex-start;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .header .nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .header .nav-link {
+    height: 40px;
+    flex-shrink: 0;
+  }
+}
+
+@media (max-width: 560px) {
+  .header .header-inner {
+    gap: 12px;
+  }
+
+  .header .brand {
+    width: 170px !important;
+  }
+
+  .header .brand-logo {
+    width: 170px !important;
+    height: 52px !important;
+    max-height: 52px !important;
+  }
+
+  .header .header-actions {
+    gap: 6px;
+  }
+}

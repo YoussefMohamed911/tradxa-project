@@ -1,13 +1,17 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { supabase } from "../Lib/supabase";
 import "./Calendar.css";
+import "./CalendarTable.css";
 
 const impacts = ["all", "high", "medium", "low"];
+
+function getUserTimeZone() {
+  return Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
+}
 
 function getWeekRange(date) {
   const current = new Date(date);
   const day = current.getDay();
-
   const diffToMonday = day === 0 ? -6 : 1 - day;
 
   const monday = new Date(current);
@@ -31,9 +35,23 @@ function formatDate(date) {
 
 function formatTime(value) {
   return new Date(value).toLocaleTimeString([], {
+    timeZone: getUserTimeZone(),
     hour: "2-digit",
     minute: "2-digit",
   });
+}
+
+function getTimeZoneLabel() {
+  const timeZone = getUserTimeZone();
+
+  const offset = new Intl.DateTimeFormat("en-US", {
+    timeZone,
+    timeZoneName: "shortOffset",
+  })
+    .formatToParts(new Date())
+    .find((part) => part.type === "timeZoneName")?.value;
+
+  return `${timeZone.replaceAll("_", " ")} · ${offset || "UTC"}`;
 }
 
 function formatLocalDateInput(date) {
@@ -43,7 +61,6 @@ function formatLocalDateInput(date) {
 
   return `${year}-${month}-${day}`;
 }
-
 function Calendar() {
   const [events, setEvents] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -403,7 +420,30 @@ function Calendar() {
               </div>
             </div>
           </div>
+          <div
+  style={{
+    display: "flex",
+    alignItems: "center",
+    flexWrap: "wrap",
+    gap: "8px",
+    marginBottom: "18px",
+    color: "var(--text-secondary)",
+    fontSize: "13px",
+    lineHeight: 1.7,
+  }}
+>
+  <span>Times shown in your device time zone:</span>
 
+  <strong
+    dir="ltr"
+    style={{
+      color: "var(--text-primary)",
+      fontWeight: 700,
+    }}
+  >
+    {getTimeZoneLabel()}
+  </strong>
+</div>
           <div className="calendar-days-list">
             {showInitialLoading ? (
               <div className="calendar-empty-state">
@@ -501,9 +541,20 @@ function Calendar() {
 
                               <td>
                                 <div className="calendar-currency">
-                                  <span className="calendar-country">
-                                    {event.country}
-                                  </span>
+                                  {/^[a-z]{2}$/i.test(event.country || "") ? (
+  <img
+    className="currency-flag"
+    src={`https://flagcdn.com/w40/${event.country.toLowerCase()}.png`}
+    alt={event.country}
+    width="24"
+    height="16"
+    loading="lazy"
+  />
+) : (
+  <span className="calendar-country">
+    {event.country || "—"}
+  </span>
+)}
 
                                   <strong>
                                     {event.currency}
