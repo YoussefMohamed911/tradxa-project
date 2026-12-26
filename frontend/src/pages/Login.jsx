@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useNavigate, useLocation } from 'react-router-dom'
 
 import { supabase } from '../Lib/supabase'
 
@@ -7,6 +7,7 @@ import './Auth.css'
 
 function Login() {
   const navigate = useNavigate()
+  const location = useLocation()
 
   const [form, setForm] = useState({
     email: '',
@@ -51,7 +52,12 @@ function Login() {
         throw signInError
       }
 
-      navigate('/')
+      const from = location.state?.from
+      const allowed = ['/books', '/signals', '/account']
+      const redirect = allowed.includes(from?.pathname)
+        ? from.pathname + (from.search || '') + (from.hash || '')
+        : '/'
+      navigate(redirect, { replace: true })
     } catch (err) {
       setError(
         err.message ||

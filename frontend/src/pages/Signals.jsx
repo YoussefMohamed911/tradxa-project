@@ -1,3 +1,4 @@
+import SignalResults from '../components/SignalResults'
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { supabase } from '../Lib/supabase'
@@ -176,21 +177,18 @@ function Signals() {
     }).format(date)
   }
 
-  const stale = Boolean(
-    snapshot && now - Date.parse(snapshot.fetched_at) > 360000
+  const nextCheckAt = Date.parse(
+  snapshot?.payload?.nextCheckAt || ''
+)
+
+const stale = Boolean(
+  snapshot &&
+  now > (
+    Number.isFinite(nextCheckAt)
+      ? nextCheckAt + 300000
+      : Date.parse(snapshot.fetched_at) + 2100000
   )
-
-  const graph = snapshot?.payload?.graph
-  const hasGraph =
-    typeof graph?.image === 'string' &&
-    graph.image.startsWith('data:image/png;base64,')
-
-  const graphStale =
-    hasGraph &&
-    (
-      !Number.isFinite(Date.parse(graph.fetchedAt)) ||
-      now - Date.parse(graph.fetchedAt) > 1200000
-    )
+)
 
   const statuses = {
     buy: text('BUY', 'شراء'),
@@ -409,54 +407,10 @@ function Signals() {
             })}
           </div>
 
-          <section className="signals-results-panel">
-            <div className="signals-panel-header">
-              <div>
-                <span>{text('PERFORMANCE', 'الأداء')}</span>
-                <h2>{text('Recent results', 'النتائج الأخيرة')}</h2>
-              </div>
-
-              <span className="signals-count">
-                {text('All 9 pairs', 'كل الأزواج التسعة')}
-              </span>
-            </div>
-
-            {hasGraph ? (
-              <>
-                <div className="signals-chart-scroll">
-                  <img
-                    className="signals-chart-image"
-                    src={graph.image}
-                    width="934"
-                    height="420"
-                    alt={text(
-                      'Source-reported historical gains and losses in pips.',
-                      'الأرباح والخسائر التاريخية بالنقاط كما يعرضها المصدر.'
-                    )}
-                  />
-                </div>
-
-                <p className="signals-chart-date">
-                  {text('Chart updated', 'تحديث الجراف')}: {dateText(graph.fetchedAt)}
-                  {graphStale && text(' · Update delayed', ' · التحديث متأخر')}
-                </p>
-              </>
-            ) : (
-              <div className="signals-chart-empty">
-                {text(
-                  'The chart is not available yet.',
-                  'الجراف غير متاح حاليًا.'
-                )}
-              </div>
-            )}
-
-            <p className="signals-results-note">
-              {text(
-                'Source-reported results are hypothetical, not verified returns from executed trades. Past performance does not guarantee future results.',
-                'النتائج المعلنة من المصدر افتراضية، وليست عوائد موثقة لصفقات منفذة. الأداء السابق لا يضمن النتائج المستقبلية.'
-              )}
-            </p>
-          </section>
+<SignalResults
+  ar={ar}
+  updatedAt={snapshot?.fetched_at}
+/>
 
           <p className="signals-disclaimer">
             {text(

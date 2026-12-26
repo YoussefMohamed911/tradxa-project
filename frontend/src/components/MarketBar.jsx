@@ -113,26 +113,20 @@ function MarketBar() {
 
           {status === 'loading' && (
             <div className="market-widget-state">
-              Loading live market data...
+              {isArabic ? 'جاري تحميل أسعار السوق…' : 'Loading market prices…'}
             </div>
           )}
 
           {status === 'error' && (
             <div className="market-widget-state market-widget-error">
-              Live market data is temporarily unavailable.
+              {isArabic ? 'أسعار السوق غير متاحة حالياً.' : 'Market prices are temporarily unavailable.'}
             </div>
           )}
 
           <div
-  ref={containerRef}
-  className={`market-widget-container ${
-    status === 'ready' ? 'is-ready' : ''
-  }`}
-  onClickCapture={(event) => {
-    event.preventDefault()
-    event.stopPropagation()
-  }}
-/>
+            ref={containerRef}
+            className={`market-widget-container ${status === 'ready' ? 'is-ready' : ''}`}
+          />
 
 
 

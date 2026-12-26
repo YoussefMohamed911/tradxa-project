@@ -4,12 +4,12 @@
 .txa-header > div:only-child { grid-column: 1 / -1; max-width: 1000px; }
 .txa-header h1 { font-size: clamp(29px, 3.1vw, 44px); font-weight: 700; line-height: 1.5; letter-spacing: -.03em; text-wrap: pretty; }
 .txa-header h1[lang='ar'] { letter-spacing: 0; }
-.txa-meta { display: flex; flex-wrap: wrap; gap: 12px 24px; margin-top: 24px; font-size: 12px; line-height: 1.8; color: var(--text-secondary); }
+.txa-meta { display: flex; flex-wrap: wrap; gap: 12px 24px; margin-top: 24px; font-size: 15px; line-height: 1.8; color: var(--text-secondary); }
 .txa-header figure { margin: 0; }
 .txa-header img { width: 100%; height: auto; aspect-ratio: 4/3; object-fit: cover; border-radius: 3px; }
-.txa-header figcaption { margin-top: 8px; font-size: 10px; color: var(--text-muted); }
+.txa-header figcaption { margin-top: 8px; font-size: 14px; color: var(--text-muted); }
 .txa-layout { display: grid; grid-template-columns: 200px minmax(0, 760px); justify-content: space-between; gap: 56px; margin-top: 38px; }
-.txa-aside { align-self: start; position: sticky; top: 110px; display: grid; gap: 17px; font-size: 12px; line-height: 1.8; color: var(--text-secondary); }
+.txa-aside { align-self: start; position: sticky; top: 110px; display: grid; gap: 17px; font-size: 15px; line-height: 1.8; color: var(--text-secondary); }
 .txa-aside .txn-eyebrow { margin: 0; }
 .txa-aside a:last-child { border-top: 1px solid var(--border-strong); padding-top: 16px; color: var(--accent); }
 .txa-body { font-size: 18px; line-height: 1.95; color: var(--text-secondary); overflow-wrap: anywhere; }
@@ -17,9 +17,9 @@
 .txa-body p:first-child { font-size: 22px; line-height: 1.85; color: var(--text-primary); margin-bottom: 32px; }
 .txa-body h2 { font-size: 26px; font-weight: 700; line-height: 1.5; margin: 42px 0 18px; color: var(--text-primary); scroll-margin-top: 110px; }
 .txa-body blockquote { border-inline-start: 3px solid var(--accent); padding-inline-start: 24px; margin: 32px 0; color: var(--text-primary); }
-.txa-end { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; padding-top: 25px; margin-top: 40px; border-top: 1px solid var(--border-strong); font-size: 11px; }
+.txa-end { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; padding-top: 25px; margin-top: 40px; border-top: 1px solid var(--border-strong); font-size: 15px; }
 .txa-end a { color: var(--accent); }
-.txa-disclaimer { margin-top: 40px; font-size: 11px; line-height: 1.8; color: var(--text-muted); }
+.txa-disclaimer { margin-top: 40px; font-size: 15px; line-height: 1.8; color: var(--text-muted); }
 .txa-loading, .txa-error { padding: 50px 0; min-height: 50vh; }
 .txa-loading > div { width: 85%; height: 18px; background: var(--surface-3); margin-top: 20px; }
 .txa-loading > div:last-child { width: 55%; }

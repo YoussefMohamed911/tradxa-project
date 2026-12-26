@@ -125,7 +125,7 @@
     "noEvents": "No events match the selected filters",
     "loading": "Loading economic events...",
     "loadError": "Unable to load economic events.",
-    "noEventsToday": "No economic events scheduled today.",
+    "noEventsToday": "No economic events received today. The feed may be unavailable.",
 
     "time": "Time",
     "currency": "Currency",
@@ -170,6 +170,6 @@
     "viewAllNews": "View All News",
     "globalEvents": "GLOBAL EVENTS",
     "economicCalendar": "Economic Calendar",
-    "viewCalendar": "View Full Calendar"
+    "viewCalendar": "View Full Economic Calendar"
   }
 }

@@ -302,12 +302,12 @@ function Calendar() {
               <div>
                 <strong>
                   {realtimeLive
-                    ? "Live Economic Data"
+                    ? "Database connected"
                     : "Economic Data"}
                 </strong>
                 <span>
                   {realtimeLive
-                    ? "Powered by Tradxa"
+                    ? "Data feed availability may vary"
                     : "Realtime disconnected"}
                 </span>
               </div>
@@ -455,7 +455,7 @@ function Calendar() {
               </div>
             ) : showEmptyWeek ? (
               <div className="calendar-empty-state">
-                No economic events found.
+                No economic events were received for this week. The feed may be unavailable.
               </div>
             ) : showEmptyFilters ? (
               <div className="calendar-empty-state">
@@ -535,11 +535,11 @@ function Calendar() {
                         <tbody>
                           {group.events.map((event) => (
                             <tr key={event.id}>
-                              <td className="calendar-time">
+                              <td data-label="Time" className="calendar-time">
                                 {formatTime(event.event_time)}
                               </td>
 
-                              <td>
+                              <td data-label="Currency">
                                 <div className="calendar-currency">
                                   {/^[a-z]{2}$/i.test(event.country || "") ? (
   <img
@@ -562,11 +562,11 @@ function Calendar() {
                                 </div>
                               </td>
 
-                              <td className="calendar-event-name">
+                              <td data-label="Event" className="calendar-event-name">
                                 {event.event_name}
                               </td>
 
-                              <td>
+                              <td data-label="Impact">
                                 <span
                                   className={`calendar-impact ${event.impact}`}
                                 >
@@ -574,15 +574,15 @@ function Calendar() {
                                 </span>
                               </td>
 
-                              <td className="calendar-number actual">
+                              <td data-label="Actual" className="calendar-number actual">
                                 {event.actual ?? "—"}
                               </td>
 
-                              <td className="calendar-number">
+                              <td data-label="Forecast" className="calendar-number">
                                 {event.forecast ?? "—"}
                               </td>
 
-                              <td className="calendar-number">
+                              <td data-label="Previous" className="calendar-number">
                                 {event.previous ?? "—"}
                               </td>
                             </tr>

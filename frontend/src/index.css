@@ -18,6 +18,9 @@
   --border: rgba(18, 42, 60, 0.09);
   --border-strong: rgba(18, 42, 60, 0.15);
 
+  --brand-heading: #084d88;
+  --brand-label: #08786b;
+
   --accent: #159b8b;
   --accent-hover: #108577;
   --accent-soft: rgba(21, 155, 139, 0.09);
@@ -52,6 +55,9 @@
 
   --border: rgba(255, 255, 255, 0.065);
   --border-strong: rgba(255, 255, 255, 0.12);
+
+  --brand-heading: #68c6af;
+  --brand-label: #92c8f1;
 
   --accent: #67c9b8;
   --accent-hover: #7ad4c4;

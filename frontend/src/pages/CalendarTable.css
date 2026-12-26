@@ -25,7 +25,7 @@ html[data-theme="light"] .calendar-page {
 .home-page .calendar-section .calendar-table,
 .calendar-page .calendar-table {
   width: 100%;
-  min-width: 980px;
+  min-width: 1080px;
   table-layout: fixed;
   border-collapse: collapse;
 }
@@ -59,11 +59,11 @@ html[data-theme="light"] .calendar-page {
 
 :is(.home-page .calendar-section, .calendar-page)
 .calendar-table th {
-  height: 48px;
+  height: 52px;
   padding: 12px 16px;
   color: var(--cal-secondary);
   background: var(--surface-2);
-  font-size: 12px;
+  font-size: 16px;
   font-weight: 750;
   letter-spacing: 0.6px;
   text-align: start;
@@ -71,11 +71,11 @@ html[data-theme="light"] .calendar-page {
 
 :is(.home-page .calendar-section, .calendar-page)
 .calendar-table td {
-  height: 66px;
+  height: 70px;
   padding: 16px;
   color: var(--cal-secondary);
   font-family: inherit;
-  font-size: 15px;
+  font-size: 17px;
   font-weight: 500;
   line-height: 1.5;
   text-align: start;
@@ -86,15 +86,15 @@ html[data-theme="light"] .calendar-page {
 :is(.home-page .calendar-section, .calendar-page)
 .calendar-table td.calendar-time {
   color: var(--cal-secondary) !important;
-  font-size: 14px;
+  font-size: 16px;
   white-space: nowrap;
 }
 
 :is(.home-page .calendar-section, .calendar-page)
 .calendar-table :is(.calendar-event, .calendar-event-name) {
   color: var(--cal-text) !important;
-  font-size: 16px;
-  font-weight: 600;
+  font-size: 18px;
+  font-weight: 650;
   white-space: normal;
   overflow-wrap: anywhere;
   overflow: visible;
@@ -104,7 +104,7 @@ html[data-theme="light"] .calendar-page {
 :is(.home-page .calendar-section, .calendar-page)
 .calendar-table :is(.calendar-actual, .calendar-number.actual) {
   color: var(--cal-accent) !important;
-  font-size: 15px;
+  font-size: 17px;
   font-weight: 750;
 }
 
@@ -120,7 +120,7 @@ html[data-theme="light"] .calendar-page {
 :is(.home-page .calendar-section, .calendar-page)
 :is(.currency-cell, .calendar-currency) strong {
   color: var(--cal-text);
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 750;
 }
 
@@ -138,16 +138,16 @@ html[data-theme="light"] .calendar-page {
 /* Matching impact badges */
 
 .home-page .calendar-section .impact,
-.calendar-page .calendar-impact {
+.calendar-page .calendar-table .calendar-impact {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 76px;
-  min-height: 30px;
+  min-width: 84px;
+  min-height: 34px;
   padding: 6px 10px;
   border: 1px solid currentColor;
   border-radius: 6px;
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 750;
   line-height: 1.2;
   letter-spacing: 0;
@@ -166,19 +166,19 @@ html[data-theme="light"] .calendar-page {
 }
 
 .home-page .calendar-section .impact-high,
-.calendar-page .calendar-impact.high {
+.calendar-page .calendar-table .calendar-impact.high {
   color: var(--cal-high);
   background: rgb(239 68 68 / 8%);
 }
 
 .home-page .calendar-section .impact-medium,
-.calendar-page .calendar-impact.medium {
+.calendar-page .calendar-table .calendar-impact.medium {
   color: var(--cal-medium);
   background: rgb(249 115 22 / 8%);
 }
 
 .home-page .calendar-section .impact-low,
-.calendar-page .calendar-impact.low {
+.calendar-page .calendar-table .calendar-impact.low {
   color: var(--cal-low);
   background: rgb(234 179 8 / 8%);
 }
@@ -193,7 +193,7 @@ html[dir="rtl"]
 .home-page .calendar-section .calendar-table {
   display: table;
   width: 100%;
-  min-width: 980px;
+  min-width: 1080px;
   table-layout: fixed;
 }
 
@@ -217,7 +217,7 @@ html[dir="rtl"]
   width: 32%;
   white-space: normal;
   word-break: normal;
-  overflow-wrap: normal;
+  overflow-wrap: anywhere;
 }
 
 .home-page .calendar-section .calendar-table-wrap {
@@ -228,7 +228,7 @@ html[dir="rtl"]
 /* Match the Home calendar numbers */
 .calendar-page .calendar-table td.calendar-number {
   font-family: inherit;
-  font-size: 15px !important;
+  font-size: 17px !important;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
   color: var(--cal-secondary);
@@ -241,7 +241,12 @@ html[dir="rtl"]
 
 .calendar-page .calendar-table td.calendar-time {
   font-family: inherit;
-  font-size: 14px !important;
+  font-size: 16px !important;
   color: var(--cal-secondary) !important;
   font-variant-numeric: tabular-nums;
+}
+
+:is(.home-page .calendar-section, .calendar-page)
+.calendar-table th:is(:nth-child(3), :nth-child(4)) {
+  font-size: 15px;
 }

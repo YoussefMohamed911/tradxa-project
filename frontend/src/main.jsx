@@ -7,6 +7,7 @@ import "./i18n";
 
 import App from "./App.jsx";
 import { ThemeProvider } from "./context/ThemeContext.jsx";
+import "./polish.css";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>

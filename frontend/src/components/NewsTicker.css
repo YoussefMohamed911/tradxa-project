@@ -49,7 +49,7 @@
     color-mix(in srgb, var(--accent) 72%, #247fa9)
   );
 
-  font-size: 10px;
+  font-size: 14px;
   font-weight: 800;
 
   letter-spacing: 0.65px;
@@ -62,7 +62,7 @@
   align-items: center;
   justify-content: center;
 
-  font-size: 14px;
+  font-size: 16px;
 }
 
 
@@ -184,7 +184,7 @@
 ========================= */
 
 .latest-ticker-category {
-  font-size: 9px;
+  font-size: 14px;
   font-weight: 900;
 
   letter-spacing: 0.55px;
@@ -198,7 +198,7 @@
 .latest-ticker-title {
   color: var(--text-secondary);
 
-  font-size: 11px;
+  font-size: 15px;
   font-weight: 500;
 
   transition: color 0.2s ease;
@@ -294,11 +294,11 @@ html[dir="rtl"] .latest-ticker {
 
     padding: 0 9px;
 
-    font-size: 8px;
+    font-size: 13px;
   }
 
   .latest-ticker-icon {
-    font-size: 12px;
+    font-size: 15px;
   }
 
   .latest-ticker-item {
@@ -308,11 +308,11 @@ html[dir="rtl"] .latest-ticker {
   }
 
   .latest-ticker-category {
-    font-size: 8px;
+    font-size: 13px;
   }
 
   .latest-ticker-title {
-    font-size: 10px;
+    font-size: 14px;
   }
 }
 
@@ -388,7 +388,7 @@ html[dir="rtl"] .latest-ticker .tradxa-news-label-text {
   }
 
   .latest-ticker .tradxa-news-label-text {
-    font-size: 14px;
+    font-size: 16px;
     letter-spacing: 0.2px;
   }
 }
@@ -410,7 +410,7 @@ html[dir="rtl"] .latest-ticker .tradxa-news-label-text {
   color: #fff;
   border-radius: 5px;
 
-  font-size: 12px;
+  font-size: 15px;
   font-weight: 800;
   line-height: 1;
   letter-spacing: 1px;
@@ -492,7 +492,7 @@ html[dir="rtl"] .latest-ticker .tradxa-news-label-text {
   color: #f87171;
   background: rgb(239 68 68 / 9%);
 
-  font-size: 10px;
+  font-size: 14px;
   font-weight: 800;
   line-height: 1;
   letter-spacing: 1px;
@@ -552,7 +552,7 @@ html[dir="rtl"] .latest-ticker .tradxa-news-label-text {
   align-items: center;
   padding: 5px 9px;
 
-  font-size: 13px;
+  font-size: 16px;
   font-weight: 750;
   line-height: 1.3;
   letter-spacing: 0;
@@ -590,7 +590,7 @@ html[dir="rtl"] .latest-ticker .tradxa-news-label-text {
 
 .latest-ticker .latest-ticker-title {
   color: var(--text-primary);
-  font-size: 16px;
+  font-size: 18px;
   font-weight: 600;
   line-height: 1.6;
   letter-spacing: 0;
@@ -661,15 +661,15 @@ html[dir="rtl"] .latest-ticker .tradxa-news-label-text {
   }
 
   .latest-ticker .tradxa-news-label-text {
-    font-size: 13px;
+    font-size: 16px;
   }
 
   .latest-ticker .latest-ticker-title {
-    font-size: 15px;
+    font-size: 17px;
   }
 
   .latest-ticker .latest-ticker-category {
-    font-size: 12px;
+    font-size: 15px;
   }
 
   .latest-ticker .latest-ticker-item {
@@ -692,3 +692,10 @@ html[dir="rtl"] .latest-ticker .tradxa-news-label-text {
     overflow-x: auto;
   }
 }
+.latest-ticker .latest-ticker-category { color: var(--brand-label); }
+.latest-ticker a { text-decoration: none; }
+.latest-ticker .ticker-empty {
+  height: 100%; display: flex; align-items: center;
+  padding-inline: 24px; font-size: 16px; color: var(--text-secondary);
+}
+.ticker-source-note { font-size: 13px; color: var(--text-muted); }

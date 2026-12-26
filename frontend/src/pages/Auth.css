@@ -44,7 +44,7 @@
   display: block;
   margin-bottom: 10px;
   color: var(--accent);
-  font-size: 9px;
+  font-size: 14px;
   font-weight: 850;
   letter-spacing: 1.6px;
 }
@@ -62,7 +62,7 @@
   max-width: 360px;
   margin: 18px 0 0;
   color: var(--text-muted);
-  font-size: 12px;
+  font-size: 15px;
   line-height: 1.8;
 }
 
@@ -91,7 +91,7 @@
 .auth-heading p {
   margin: 8px 0 0;
   color: var(--text-muted);
-  font-size: 11px;
+  font-size: 15px;
   line-height: 1.7;
 }
 
@@ -109,7 +109,7 @@
 
 .auth-field > span {
   color: var(--text-secondary);
-  font-size: 9px;
+  font-size: 14px;
   font-weight: 750;
 }
 
@@ -123,7 +123,7 @@
   border-radius: 9px;
   outline: none;
   font: inherit;
-  font-size: 11px;
+  font-size: 15px;
 }
 
 .auth-field input:focus {
@@ -171,12 +171,12 @@
   border: 0;
   outline: 0;
   font: inherit;
-  font-size: 11px;
+  font-size: 15px;
 }
 
 .auth-error {
   color: #ef5964;
-  font-size: 8px;
+  font-size: 13px;
 }
 
 .auth-row {
@@ -191,7 +191,7 @@
   align-items: flex-start;
   gap: 8px;
   color: var(--text-muted);
-  font-size: 9px;
+  font-size: 14px;
   line-height: 1.5;
   cursor: pointer;
 }
@@ -209,7 +209,7 @@
   background: transparent;
   border: 0;
   font: inherit;
-  font-size: 9px;
+  font-size: 14px;
   font-weight: 750;
   cursor: pointer;
 }
@@ -222,7 +222,7 @@
   border: 0;
   border-radius: 9px;
   font: inherit;
-  font-size: 10px;
+  font-size: 14px;
   font-weight: 850;
   cursor: pointer;
 }
@@ -236,7 +236,7 @@
   margin: 24px 0 0;
   color: var(--text-muted);
   text-align: center;
-  font-size: 9px;
+  font-size: 14px;
 }
 
 .auth-switch a {
@@ -311,7 +311,7 @@
   border: 1px solid rgba(239, 89, 100, 0.25);
   border-radius: 8px;
 
-  font-size: 9px;
+  font-size: 14px;
 }
 
 .auth-success-box {
@@ -327,7 +327,7 @@
 .auth-success-box strong {
   color: var(--accent);
 
-  font-size: 11px;
+  font-size: 15px;
 }
 
 .auth-success-box p {
@@ -335,7 +335,7 @@
 
   color: var(--text-muted);
 
-  font-size: 10px;
+  font-size: 14px;
   line-height: 1.7;
 }
 
@@ -352,7 +352,7 @@
 
 .forgot-password-link {
   color: var(--accent);
-  font-size: 9px;
+  font-size: 14px;
   font-weight: 750;
   text-decoration: none;
 }

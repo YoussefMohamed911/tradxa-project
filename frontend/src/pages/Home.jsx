@@ -567,9 +567,11 @@ function Home() {
 
   return (
     <main className="home-page">
+      
       <MarketBar />
-      <NewsTicker />
-      <HomeMarketNews />
+<NewsTicker />
+<HomeMarketNews />
+      
 
       {/* MARKET ANALYSIS */}
 
@@ -615,6 +617,109 @@ function Home() {
               </span>
               <h2>{t("home.economicCalendar")}</h2>
             </div>
+          </div>
+
+          <div className="calendar-actions">
+            <div className="calendar-filter-wrapper" ref={filterRef}>
+              <button
+                type="button"
+                className={`calendar-filter-trigger ${
+                  isFilterOpen ? "open" : ""
+                }`}
+                aria-expanded={isFilterOpen}
+                aria-controls="home-calendar-filters"
+                onClick={() => setIsFilterOpen((current) => !current)}
+              >
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M4 6h16" />
+                  <path d="M7 12h10" />
+                  <path d="M10 18h4" />
+                </svg>
+
+                <span>{t("calendar.filter")}</span>
+
+                {impactFilters.length < 3 && (
+                  <span className="filter-count">
+                    {impactFilters.length}
+                  </span>
+                )}
+
+                <span
+                  className={`filter-chevron ${
+                    isFilterOpen ? "open" : ""
+                  }`}
+                  aria-hidden="true"
+                >
+                  ▾
+                </span>
+              </button>
+
+              {isFilterOpen && (
+                <div
+                  className="calendar-filter-menu"
+                  id="home-calendar-filters"
+                >
+                  <div className="filter-menu-header">
+                    <div>
+                      <strong>{t("calendar.filterByImpact")}</strong>
+                      <span>{t("calendar.selectMultiple")}</span>
+                    </div>
+
+                    <button
+                      type="button"
+                      className="filter-reset-btn"
+                      onClick={() => setImpactFilters(allImpacts)}
+                    >
+                      {t("calendar.reset")}
+                    </button>
+                  </div>
+
+                  <div className="filter-menu-options">
+                    {allImpacts.map((impact) => {
+                      const checked = impactFilters.includes(impact);
+
+                      return (
+                        <label
+                          key={impact}
+                          className={`filter-option ${impact} ${
+                            checked ? "selected" : ""
+                          }`}
+                        >
+                          <input
+                            type="checkbox"
+                            checked={checked}
+                            onChange={() => toggleImpactFilter(impact)}
+                          />
+
+                          <span className="custom-checkbox" aria-hidden="true">
+                            {checked ? "✓" : ""}
+                          </span>
+
+                          <span
+                            className={`filter-impact-dot ${impact}`}
+                            aria-hidden="true"
+                          />
+
+                          <span className="filter-option-text">
+                            {t(`calendar.${impact}`)}
+                          </span>
+                        </label>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+            </div>
 
             <Link to="/calendar" className="calendar-view-btn">
               <span>{t("home.viewCalendar")}</span>
@@ -622,107 +727,6 @@ function Home() {
                 {isArabic ? "←" : "→"}
               </span>
             </Link>
-          </div>
-
-          <div className="calendar-filter-wrapper" ref={filterRef}>
-            <button
-              type="button"
-              className={`calendar-filter-trigger ${
-                isFilterOpen ? "open" : ""
-              }`}
-              aria-expanded={isFilterOpen}
-              aria-controls="home-calendar-filters"
-              onClick={() => setIsFilterOpen((current) => !current)}
-            >
-              <svg
-                width="14"
-                height="14"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.8"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M4 6h16" />
-                <path d="M7 12h10" />
-                <path d="M10 18h4" />
-              </svg>
-
-              <span>{t("calendar.filter")}</span>
-
-              {impactFilters.length < 3 && (
-                <span className="filter-count">
-                  {impactFilters.length}
-                </span>
-              )}
-
-              <span
-                className={`filter-chevron ${
-                  isFilterOpen ? "open" : ""
-                }`}
-                aria-hidden="true"
-              >
-                ▾
-              </span>
-            </button>
-
-            {isFilterOpen && (
-              <div
-                className="calendar-filter-menu"
-                id="home-calendar-filters"
-              >
-                <div className="filter-menu-header">
-                  <div>
-                    <strong>{t("calendar.filterByImpact")}</strong>
-                    <span>{t("calendar.selectMultiple")}</span>
-                  </div>
-
-                  <button
-                    type="button"
-                    className="filter-reset-btn"
-                    onClick={() => setImpactFilters(allImpacts)}
-                  >
-                    {t("calendar.reset")}
-                  </button>
-                </div>
-
-                <div className="filter-menu-options">
-                  {allImpacts.map((impact) => {
-                    const checked = impactFilters.includes(impact);
-
-                    return (
-                      <label
-                        key={impact}
-                        className={`filter-option ${impact} ${
-                          checked ? "selected" : ""
-                        }`}
-                      >
-                        <input
-                          type="checkbox"
-                          checked={checked}
-                          onChange={() => toggleImpactFilter(impact)}
-                        />
-
-                        <span className="custom-checkbox" aria-hidden="true">
-                          {checked ? "✓" : ""}
-                        </span>
-
-                        <span
-                          className={`filter-impact-dot ${impact}`}
-                          aria-hidden="true"
-                        />
-
-                        <span className="filter-option-text">
-                          {t(`calendar.${impact}`)}
-                        </span>
-                      </label>
-                    );
-                  })}
-                </div>
-              </div>
-            )}
           </div>
 
           <div className="calendar-table-wrap">
@@ -743,7 +747,7 @@ function Home() {
                 {filteredCalendarEvents.length > 0 ? (
                   filteredCalendarEvents.map((event) => (
                     <tr key={event.id}>
-                      <td className="calendar-time">
+                      <td data-label={t("calendar.time")} className="calendar-time">
                         {new Date(event.event_time).toLocaleTimeString(
                           isArabic ? "ar-EG" : "en-GB",
                           {
@@ -753,7 +757,7 @@ function Home() {
                         )}
                       </td>
 
-                      <td>
+                      <td data-label={t("calendar.currency")}>
                         <div className="currency-cell">
                           {/^[a-z]{2}$/i.test(event.country || "") && (
                             <img
@@ -770,11 +774,11 @@ function Home() {
                         </div>
                       </td>
 
-                      <td className="calendar-event">
+                      <td data-label={t("calendar.event")} className="calendar-event">
                         {event.event_name}
                       </td>
 
-                      <td>
+                      <td data-label={t("calendar.impact")}>
                         <span className={`impact impact-${event.impact}`}>
                           <span className="impact-text">
                             {t(`calendar.${event.impact}`)}
@@ -782,15 +786,15 @@ function Home() {
                         </span>
                       </td>
 
-                      <td className="calendar-actual">
+                      <td data-label={t("calendar.actual")} className="calendar-actual">
                         {displayCalendarValue(event.actual)}
                       </td>
 
-                      <td>
+                      <td data-label={t("calendar.forecast")}>
                         {displayCalendarValue(event.forecast)}
                       </td>
 
-                      <td>
+                      <td data-label={t("calendar.previous")}>
                         {displayCalendarValue(event.previous)}
                       </td>
                     </tr>

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link, NavLink, useNavigate } from "react-router-dom";
+import { Link, NavLink, useNavigate, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 
 import logoDark from "../assets/tradxa-logo-dark.png";
@@ -15,9 +15,20 @@ import { supabase } from "../Lib/supabase";
 import "./Header.css";
 
 function Header() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const ar = i18n.language?.startsWith("ar");
   const { theme } = useTheme();
   const navigate = useNavigate();
+  const location = useLocation();
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  useEffect(() => { setMenuOpen(false); }, [location.pathname, location.search]);
+  useEffect(() => {
+    if (!menuOpen) return;
+    const close = (event) => { if (event.key === "Escape") setMenuOpen(false); };
+    window.addEventListener("keydown", close);
+    return () => window.removeEventListener("keydown", close);
+  }, [menuOpen]);
 
   const [user, setUser] = useState(null);
 
@@ -51,9 +62,9 @@ function Header() {
   const userName = user?.user_metadata?.full_name || user?.email?.split("@")[0];
 
   return (
-    <header className="header">
+    <header className={`header${menuOpen ? " menu-open" : ""}`}>
       <div className="container header-inner">
-        <Link to="/" className="brand">
+        <Link to="/" className="brand" onClick={() => setMenuOpen(false)}>
           <img
             src={logo}
             alt="Tradxa - Trade Expert AI"
@@ -61,7 +72,8 @@ function Header() {
           />
         </Link>
 
-        <nav className="nav">
+        <nav className="nav" id="tradxa-navigation" aria-label={ar ? "التنقل الرئيسي" : "Main navigation"}
+          onClick={(event) => { if (event.target.closest("a")) setMenuOpen(false); }}>
   <NavLink to="/" end className={navClass}>
     {t("nav.home")}
   </NavLink>
@@ -89,9 +101,18 @@ function Header() {
 
         <div className="header-actions">
           <LanguageToggle />
-
           <ThemeToggle />
-
+          <button type="button" className="header-control-btn mobile-menu-toggle"
+            aria-expanded={menuOpen} aria-controls="tradxa-navigation tradxa-account-actions"
+            aria-label={menuOpen ? (ar ? "إغلاق القائمة" : "Close menu") : (ar ? "فتح القائمة" : "Open menu")}
+            onClick={() => setMenuOpen(open => !open)}>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+              {menuOpen ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 6h16M4 12h16M4 18h16" />}
+            </svg>
+          </button>
+        </div>
+        <div className="header-account-actions" id="tradxa-account-actions"
+          onClick={(event) => { if (event.target.closest("a")) setMenuOpen(false); }}>
           <InstallAppButton />
 
           {!user ? (
@@ -115,7 +136,7 @@ function Header() {
                 className="logout-btn"
                 onClick={handleLogout}
               >
-                Logout
+                {ar ? "تسجيل الخروج" : "Logout"}
               </button>
             </div>
           )}

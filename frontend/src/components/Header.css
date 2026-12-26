@@ -93,7 +93,7 @@
 
   color: var(--text-secondary);
 
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
 
   white-space: nowrap;
@@ -215,8 +215,8 @@
 
   border-radius: 10px;
 
-  font-size: 10px;
-  font-weight: 700;
+  font-size: 13px;
+  font-weight: 750;
 
   white-space: nowrap;
 
@@ -260,7 +260,7 @@
 
   border-radius: 10px;
 
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
 
   white-space: nowrap;
@@ -301,7 +301,7 @@ html[dir="rtl"] .header .nav {
   }
 
   .header .nav-link {
-    font-size: 11px;
+    font-size: 13px;
   }
 
   .header .brand,
@@ -381,7 +381,7 @@ html[dir="rtl"] .header .nav {
 
     padding: 0 9px;
 
-    font-size: 9px;
+    font-size: 12px;
   }
 }
 .register-btn {
@@ -397,7 +397,7 @@ html[dir="rtl"] .header .nav {
 
   border-radius: 8px;
 
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 800;
 
   text-decoration: none;
@@ -415,7 +415,7 @@ html[dir="rtl"] .header .nav {
 
 .user-name {
   color: var(--text-primary);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
   white-space: nowrap;
 }
@@ -431,7 +431,7 @@ html[dir="rtl"] .header .nav {
   border-radius: 8px;
 
   font: inherit;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 750;
 
   cursor: pointer;
@@ -541,4 +541,14 @@ html[dir="rtl"] .header .nav {
   .header .header-actions {
     gap: 6px;
   }
+}
+
+/* Brand contrast for the install action in the light theme. */
+html[data-theme="light"] .header .install-app-btn {
+  color: var(--brand-heading);
+  border-color: color-mix(in srgb, var(--brand-heading) 22%, var(--border));
+}
+
+html[data-theme="light"] .header .install-app-btn:hover {
+  color: var(--brand-label);
 }
