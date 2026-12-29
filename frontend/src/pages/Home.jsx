@@ -17,14 +17,13 @@ const marketAnalysis = [
   { id: 2, symbol: "BTC/USD" },
   { id: 3, symbol: "USOIL" },
   { id: 4, symbol: "USD30", dataSymbol: "US30" },
-  { id: 5, symbol: "DAX/USD" },
+  { id: 5, symbol: "NASDAQ 100", dataSymbol: "USTEC" },
   { id: 6, symbol: "EUR/USD" },
   { id: 7, symbol: "GBP/USD" },
   { id: 8, symbol: "AUD/USD" },
   { id: 9, symbol: "NZD/USD" },
   { id: 10, symbol: "USD/CAD" },
-  { id: 11, symbol: "USD/CHF" },
-  { id: 12, symbol: "USD/JPY" },
+  { id: 11, symbol: "USD/JPY" },
 ];
 
 const allImpacts = ["high", "medium", "low"];

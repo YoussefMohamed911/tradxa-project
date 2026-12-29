@@ -354,3 +354,52 @@ footer.txf .txf-description,
 footer.txf .txf-bottom {
   color: #a1b2c5;
 }
+/* Updated social platforms */
+.txf .txf-top {
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(0, 0.9fr)
+    minmax(340px, 1.25fr);
+  gap: 32px;
+}
+
+.txf .txf-social {
+  min-height: 52px;
+  padding: 12px;
+}
+
+.txf .txf-social > span:nth-child(2) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.txf .txf-social-tiktok .txf-social-symbol {
+  color: #65e4df;
+}
+
+.txf .txf-social-youtube .txf-social-symbol {
+  color: #ff5263;
+}
+
+.txf .txf-social-threads .txf-social-symbol,
+.txf .txf-social-x .txf-social-symbol {
+  color: #edf3fa;
+}
+
+@media (max-width: 1050px) {
+  .txf .txf-top {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .txf .txf-top {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 360px) {
+  .txf .txf-socials {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

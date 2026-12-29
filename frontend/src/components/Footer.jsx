@@ -1,23 +1,61 @@
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { useTheme } from "../context/ThemeContext";
+
 import logoDark from "../assets/tradxa-logo-dark.png";
-import logoLight from "../assets/tradxa-logo-light.png";
+
 import "./Footer.css";
 
-// استبدل الروابط العامة بروابط حسابات Tradxa لاحقًا.
 const socials = [
-  { name: "Instagram", icon: "instagram", url: "https://www.instagram.com/" },
-  { name: "Telegram", icon: "telegram", url: "https://telegram.org/" },
-  { name: "Facebook", icon: "facebook", url: "https://www.facebook.com/" },
-  { name: "WhatsApp", icon: "whatsapp", url: "https://www.whatsapp.com/" },
+  {
+    name: "Facebook",
+    icon: "facebook",
+    url: "https://www.facebook.com/share/1H9zD2c8Nz/",
+  },
+  {
+    name: "TikTok",
+    icon: "tiktok",
+    url: "https://www.tiktok.com/@tradxafx",
+  },
+  {
+    name: "YouTube",
+    icon: "youtube",
+    url: "https://www.youtube.com/@tradxafx",
+  },
+  {
+    name: "Instagram",
+    icon: "instagram",
+    url: "https://www.instagram.com/tradxa.fx/",
+  },
+  {
+    name: "Threads",
+    icon: "threads",
+    url: "https://www.threads.com/@tradxa.fx",
+  },
+  {
+    name: "X",
+    icon: "x",
+    url: "https://x.com/tradxafx",
+  },
+  {
+    name: "Telegram",
+    icon: "telegram",
+    url: "https://t.me/TradxaiFx",
+  },
 ];
 
 const pages = [
   { to: "/", en: "Home", ar: "الرئيسية" },
   { to: "/news", en: "News", ar: "الأخبار" },
-  { to: "/calendar", en: "Economic Calendar", ar: "التقويم الاقتصادي" },
-  { to: "/markets", en: "FX Companies", ar: "شركات الفوركس" },
+  {
+    to: "/calendar",
+    en: "Economic Calendar",
+    ar: "التقويم الاقتصادي",
+  },
+  {
+    to: "/markets",
+    en: "FX Companies",
+    ar: "شركات الفوركس",
+  },
   { to: "/books", en: "Education", ar: "التعليم" },
   { to: "/signals", en: "Signals", ar: "الإشارات" },
 ];
@@ -72,12 +110,72 @@ function SocialIcon({ type }) {
       aria-hidden="true"
       focusable="false"
     >
+      {type === "facebook" && (
+        <path
+          fill="currentColor"
+          d="M14 22v-9h3l.5-4H14V6.5c0-1.2.4-2 2-2h1.7V1.1C17.4 1 16.4 1 15.1 1 12.4 1 10.5 2.7 10.5 5.8V9H7.4v4h3.1v9H14Z"
+        />
+      )}
+
+      {type === "tiktok" && (
+        <path
+          fill="currentColor"
+          d="M16.6 1H13v14.4a3.1 3.1 0 1 1-2.7-3.1V8.7a6.7 6.7 0 1 0 6.3 6.7V8a9 9 0 0 0 5.3 1.7V6.1A5.4 5.4 0 0 1 16.6 1Z"
+        />
+      )}
+
+      {type === "youtube" && (
+        <>
+          <rect
+            x="1"
+            y="4"
+            width="22"
+            height="16"
+            rx="5"
+            fill="currentColor"
+          />
+          <path
+            d="m10 8 6 4-6 4Z"
+            fill="var(--surface-1, #0d1b2a)"
+          />
+        </>
+      )}
+
       {type === "instagram" && (
         <g stroke="currentColor" strokeWidth="1.8">
-          <rect x="3" y="3" width="18" height="18" rx="5" />
+          <rect
+            x="3"
+            y="3"
+            width="18"
+            height="18"
+            rx="5"
+          />
           <circle cx="12" cy="12" r="4" />
-          <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+          <circle
+            cx="17.5"
+            cy="6.5"
+            r="1"
+            fill="currentColor"
+            stroke="none"
+          />
         </g>
+      )}
+
+      {type === "threads" && (
+        <path
+          d="M20.1 7.4C19 3.8 16.3 2 12.3 2 6.7 2 3.5 5.6 3.5 12s3.2 10 8.8 10c5.1 0 8.2-2.7 8.2-6.7 0-3.4-2.8-5.6-6.8-5.6-3.3 0-5.4 1.5-5.4 3.9 0 2 1.5 3.3 3.6 3.3 3.1 0 4.8-2.1 4.8-6.1 0-3.3-1.6-5.1-4.5-5.1-1.8 0-3.2.7-4.1 2"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      )}
+
+      {type === "x" && (
+        <path
+          fill="currentColor"
+          d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-5-7.6L5.3 22H2.1l8.3-9.5L.8 2h6.5l4.6 7L18.9 2Zm-1.1 18h1.8L6.3 3.9H4.4L17.8 20Z"
+        />
       )}
 
       {type === "telegram" && (
@@ -86,48 +184,38 @@ function SocialIcon({ type }) {
           d="M21.4 3.5 18.2 20c-.2 1.1-.9 1.4-1.8.9l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.4-5 9.1-8.2c.4-.4-.1-.6-.6-.3L5.8 13.7l-4.8-1.5c-1-.3-1-1 .2-1.5L20 3.4c.9-.3 1.6.2 1.4 1.1Z"
         />
       )}
-
-      {type === "facebook" && (
-        <path
-          fill="currentColor"
-          d="M14 22v-9h3l.5-4H14V6.5c0-1.2.4-2 2-2h1.7V1.1C17.4 1 16.4 1 15.1 1 12.4 1 10.5 2.7 10.5 5.8V9H7.4v4h3.1v9H14Z"
-        />
-      )}
-
-      {type === "whatsapp" && (
-        <>
-          <path
-            stroke="currentColor"
-            strokeWidth="1.7"
-            strokeLinejoin="round"
-            d="M20.5 11.6a8.5 8.5 0 0 1-12.6 7.5L3 20.5l1.4-4.7a8.5 8.5 0 1 1 16.1-4.2Z"
-          />
-          <path
-            fill="currentColor"
-            d="m8.3 6.9 1.2-.1c.2 0 .4.1.5.4l.8 1.8c.1.3.1.5-.1.7l-.7.9c.7 1.5 1.8 2.5 3.3 3.2l.9-1.1c.2-.2.4-.3.7-.2l1.9.9c.3.1.4.3.4.6-.1 1.3-.9 2.1-2.2 2.1-3.5 0-7.5-3.8-7.5-7.1 0-.9.3-1.6.8-2.1Z"
-          />
-        </>
-      )}
     </svg>
   );
 }
 
 function Footer() {
   const { i18n } = useTranslation();
-  const { theme } = useTheme();
 
-  const ar = (i18n.resolvedLanguage || i18n.language || "en").startsWith("ar");
+  const ar = (
+    i18n.resolvedLanguage ||
+    i18n.language ||
+    "en"
+  ).startsWith("ar");
+
   const label = (en, arabic) => (ar ? arabic : en);
 
   return (
-    <footer className="txf" dir={ar ? "rtl" : "ltr"} lang={ar ? "ar" : "en"}>
+    <footer
+      className="txf"
+      dir={ar ? "rtl" : "ltr"}
+      lang={ar ? "ar" : "en"}
+    >
       <div className="txf-wrap">
         <div className="txf-top">
           <div className="txf-brand">
-            <Link to="/" className="txf-logo-link" aria-label="Tradxa">
+            <Link
+              to="/"
+              className="txf-logo-link"
+              aria-label="Tradxa"
+            >
               <img
                 className="txf-logo"
-                src={theme === "dark" ? logoDark : logoLight}
+                src={logoDark}
                 alt="Tradxa"
                 width="190"
                 height="60"
@@ -136,7 +224,10 @@ function Footer() {
             </Link>
 
             <p className="txf-tagline">
-              {label("A clearer view of the markets.", "رؤية أوضح للأسواق.")}
+              {label(
+                "A clearer view of the markets.",
+                "رؤية أوضح للأسواق."
+              )}
             </p>
 
             <p className="txf-description">
@@ -147,8 +238,15 @@ function Footer() {
             </p>
           </div>
 
-          <nav className="txf-navigation" aria-label={label("Explore Tradxa", "تصفّح Tradxa")}>
+          <nav
+            className="txf-navigation"
+            aria-label={label(
+              "Explore Tradxa",
+              "تصفّح Tradxa"
+            )}
+          >
             <h2>{label("Explore", "تصفّح الموقع")}</h2>
+
             <div className="txf-page-links">
               {pages.map((page) => (
                 <Link key={page.to} to={page.to}>
@@ -169,22 +267,38 @@ function Footer() {
                   href={social.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={`${social.name} — ${label("opens in a new tab", "يفتح في تبويب جديد")}`}
+                  aria-label={`${social.name} — ${label(
+                    "opens in a new tab",
+                    "يفتح في تبويب جديد"
+                  )}`}
                 >
                   <span className="txf-social-symbol">
                     <SocialIcon type={social.icon} />
                   </span>
-                  <span>{social.name}</span>
-                  <span className="txf-arrow" aria-hidden="true">↗</span>
+
+                  <span dir="ltr">{social.name}</span>
+
+                  <span
+                    className="txf-arrow"
+                    aria-hidden="true"
+                  >
+                    ↗
+                  </span>
                 </a>
               ))}
             </div>
           </div>
         </div>
 
-        <section className="txf-risk" aria-labelledby="txf-risk-heading">
+        <section
+          className="txf-risk"
+          aria-labelledby="txf-risk-heading"
+        >
           <h2 id="txf-risk-heading">
-            {label("Risk Disclosure", "الإفصاح عن المخاطر")}
+            {label(
+              "Risk Disclosure",
+              "الإفصاح عن المخاطر"
+            )}
           </h2>
 
           <p>
@@ -196,13 +310,19 @@ function Footer() {
 
           <details className="txf-details">
             <summary>
-              {label("Read full disclosure", "قراءة الإفصاح الكامل")}
+              {label(
+                "Read full disclosure",
+                "قراءة الإفصاح الكامل"
+              )}
             </summary>
 
             <div className="txf-disclosure-grid">
               {disclosures.map((item) => (
                 <section key={item.enTitle}>
-                  <h3>{ar ? item.arTitle : item.enTitle}</h3>
+                  <h3>
+                    {ar ? item.arTitle : item.enTitle}
+                  </h3>
+
                   <p>{ar ? item.ar : item.en}</p>
                 </section>
               ))}
@@ -213,9 +333,18 @@ function Footer() {
         <div className="txf-bottom">
           <span>
             © {new Date().getFullYear()} Tradxa.{" "}
-            {label("All rights reserved.", "جميع الحقوق محفوظة.")}
+            {label(
+              "All rights reserved.",
+              "جميع الحقوق محفوظة."
+            )}
           </span>
-          <span>{label("Knowledge before decisions.", "المعرفة قبل القرار.")}</span>
+
+          <span>
+            {label(
+              "Knowledge before decisions.",
+              "المعرفة قبل القرار."
+            )}
+          </span>
         </div>
       </div>
     </footer>
